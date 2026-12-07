@@ -1,0 +1,21 @@
+# credenziali: mai su GitHub
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# file temporanei
+*.log
+*.tmp
