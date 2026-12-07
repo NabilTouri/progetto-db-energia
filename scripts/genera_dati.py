@@ -305,9 +305,9 @@ carico_gas = {}                             # (utenza, slot) -> Sm3 di gas nel q
 for cod, s in info_stab.items():
     dip_fermi = [m for m, r in s["dip"] if r in ("Manutentore", "Operatore", "Capo reparto")]
     for m in s["macchine"]:
-        # fermi del mese: in media 3 per macchina, durante i turni lavorati
+        # fermi del mese: da 0 a 5 per macchina, durante i turni lavorati
         intervalli = []
-        for _ in range(random.choice([1, 2, 3, 3, 4, 5])):
+        for _ in range(random.choice([0, 0, 1, 2, 3, 4, 5])):
             for _try in range(20):
                 t0 = random.choice(slots)
                 tc, _g = turno_di(t0, s["turni"])

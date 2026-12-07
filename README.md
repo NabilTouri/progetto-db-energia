@@ -17,7 +17,7 @@ sql/
   schema.sql          DDL: 18 tabelle, vincoli, funzioni e trigger (PostgreSQL 15+)
   test_vincoli.sql    dati minimi validi + 33 inserimenti che devono essere rifiutati
   dati.sql            dati di esempio generati da scripts/genera_dati.py (novembre 2026)
-  query.sql           le 12 query richieste + 1 extra - da fare
+  query.sql           le query: 3 base, 6 intermedie, 4 avanzate, 2 extra
 scripts/genera_dati.py   generatore dei dati (aziende e persone inventate, seme fisso)
 dashboard/            dashboard Streamlit (facoltativa) - da fare
 docs/                 relazione, schema ER, slide
@@ -41,6 +41,8 @@ Poi i dati di esempio (4 clienti, 5 stabilimenti, 52 contatori, circa 150.000 le
 ```bash
 psql "postgresql://postgres:postgres@localhost:5432/postgres" -f sql/dati.sql
 ```
+
+Infine le query: `psql "postgresql://postgres:postgres@localhost:5432/postgres" -f sql/query.sql`.
 
 `test_vincoli.sql` e `dati.sql` svuotano e riempiono le stesse tabelle: per avere i dati
 di esempio va eseguito `dati.sql` per ultimo. Per rigenerare i dati: `python scripts/genera_dati.py`.
