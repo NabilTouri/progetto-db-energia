@@ -18,8 +18,9 @@ sql/
   test_vincoli.sql    dati minimi validi + 33 inserimenti che devono essere rifiutati
   dati.sql            dati di esempio generati da scripts/genera_dati.py (novembre 2026)
   query.sql           le query: 3 base, 6 intermedie, 4 avanzate, 2 extra
+  ruolo_dashboard.sql utente del database in sola lettura per la dashboard
 scripts/genera_dati.py   generatore dei dati (aziende e persone inventate, seme fisso)
-dashboard/            dashboard Streamlit (facoltativa) - da fare
+dashboard/            dashboard Streamlit in sola lettura (app.py, queries.py)
 docs/                 relazione, schema ER, slide
 ```
 
@@ -66,6 +67,36 @@ Se compare un errore sull'estensione `btree_gist`, attivarla da Database → Ext
 
 Le tabelle stanno nello schema `energia`. Per lavorarci da psql:
 `SET search_path TO energia;`
+
+## Dashboard
+
+La dashboard (Streamlit) legge il database con un utente in **sola lettura** e mostra i
+risultati delle query: consumi giornalieri e per reparto, costo per turno, quota non
+monitorata, kWh per pezzo, energia consumata durante i fermi. Sotto ogni grafico c'è
+la query che lo genera.
+
+Prima volta, sul database (dopo schema.sql, dati.sql e query.sql):
+
+1. Nell'editor SQL eseguire `CREATE ROLE dashboard_lettura LOGIN PASSWORD '...';`
+   con una password generata dal password manager.
+2. Eseguire `sql/ruolo_dashboard.sql` (da rieseguire ogni volta che si ricrea lo schema).
+
+In locale:
+
+```bash
+pip install -r dashboard/requirements.txt
+DATABASE_URL="postgresql://dashboard_lettura:<password>@localhost:5432/postgres" streamlit run dashboard/app.py
+```
+
+Online, su Streamlit Community Cloud (gratuito):
+
+1. share.streamlit.io → New app → repository `progetto-db-energia`, file `dashboard/app.py`.
+2. In "Advanced settings" → Secrets:
+   ```toml
+   DATABASE_URL = "postgresql://dashboard_lettura.<id-progetto>:<password>@<host-del-pooler>:5432/postgres"
+   ```
+   Con il pooler di Supabase il nome utente è `dashboard_lettura.<id-progetto>`.
+3. Deploy.
 
 ## Regole del repository
 
