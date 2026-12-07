@@ -77,7 +77,7 @@ CREATE TABLE reparto (
 );
 
 CREATE TABLE linea (
-    codice   VARCHAR(10)  PRIMARY KEY,
+    codice   VARCHAR(20)  PRIMARY KEY,
     nome     VARCHAR(60)  NOT NULL,
     reparto  VARCHAR(10)  NOT NULL
         REFERENCES reparto (codice) ON UPDATE CASCADE ON DELETE RESTRICT,
@@ -112,7 +112,7 @@ CREATE TABLE macchina_produttiva (
     modello             VARCHAR(60)   NOT NULL,
     costruttore         VARCHAR(60)   NOT NULL,
     potenza_standby_kw  NUMERIC(8,2),                             -- opzionale
-    linea               VARCHAR(10)   NOT NULL
+    linea               VARCHAR(20)   NOT NULL
         REFERENCES linea (codice) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT ck_macchina_tipo    CHECK (tipo = 'M'),
     CONSTRAINT ck_macchina_standby CHECK (potenza_standby_kw >= 0),

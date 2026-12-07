@@ -16,9 +16,9 @@ se ne spreca durante i fermi e quanta non è monitorata da nessun sotto-contator
 sql/
   schema.sql          DDL: 18 tabelle, vincoli, funzioni e trigger (PostgreSQL 15+)
   test_vincoli.sql    dati minimi validi + 33 inserimenti che devono essere rifiutati
-  dati.sql            dati di esempio (generato da scripts/genera_dati.py) - da fare
+  dati.sql            dati di esempio generati da scripts/genera_dati.py (novembre 2026)
   query.sql           le 12 query richieste + 1 extra - da fare
-scripts/              generatore dei dati di esempio - da fare
+scripts/genera_dati.py   generatore dei dati (aziende e persone inventate, seme fisso)
 dashboard/            dashboard Streamlit (facoltativa) - da fare
 docs/                 relazione, schema ER, slide
 ```
@@ -36,6 +36,14 @@ psql "postgresql://postgres:postgres@localhost:5432/postgres" -f sql/test_vincol
 ```
 
 L'ultimo comando deve stampare `33 | 0`: 33 violazioni rifiutate, nessuna accettata per errore.
+Poi i dati di esempio (4 clienti, 5 stabilimenti, 52 contatori, circa 150.000 letture):
+
+```bash
+psql "postgresql://postgres:postgres@localhost:5432/postgres" -f sql/dati.sql
+```
+
+`test_vincoli.sql` e `dati.sql` svuotano e riempiono le stesse tabelle: per avere i dati
+di esempio va eseguito `dati.sql` per ultimo. Per rigenerare i dati: `python scripts/genera_dati.py`.
 
 ### Su Supabase
 
@@ -47,6 +55,7 @@ L'ultimo comando deve stampare `33 | 0`: 33 violazioni rifiutate, nessuna accett
 source .env
 psql "$DATABASE_URL" -f sql/schema.sql
 psql "$DATABASE_URL" -f sql/test_vincoli.sql
+psql "$DATABASE_URL" -f sql/dati.sql
 ```
 
 In alternativa `schema.sql` si può incollare nell'editor SQL di Supabase. `test_vincoli.sql`

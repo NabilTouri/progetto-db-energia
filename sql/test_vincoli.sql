@@ -9,6 +9,10 @@ SET search_path TO energia, public;
 \set ON_ERROR_STOP on
 
 BEGIN;
+-- parte da tabelle vuote (cancella anche gli eventuali dati di esempio)
+TRUNCATE cliente, stabilimento, dipendente, reparto, linea, utenza, macchina_produttiva,
+  impianto_servizio, contatore, lettura, fornitore, contratto, prezzo_fascia, copertura, turno,
+  ordine_produzione, lavorazione, fermo_macchina RESTART IDENTITY CASCADE;
 
 -- ---------- 1. Dati validi ----------
 INSERT INTO cliente VALUES
